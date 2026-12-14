@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digit recognizer (one-vs-one voting)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Handwritten digit recognizer</h1>
+      <p class="sub">Draw one digit (0–9). 45 small “digit vs digit” models trained on MNIST vote in your browser (one-vs-one).</p>
+      <p id="status" class="status">Loading model…</p>
+    </header>
+
+    <div class="layout">
+      <section class="card draw">
+        <!-- Intrinsic size stays 280x280; CSS may shrink it on phones. -->
+        <canvas id="pad" width="280" height="280" aria-label="Drawing area"></canvas>
+        <div class="buttons">
+          <button id="predict" type="button" disabled>Predict</button>
+          <button id="clear" type="button" class="secondary">Clear</button>
+          <label class="live"><input id="live" type="checkbox" checked> Live</label>
+        </div>
+      </section>
+
+      <section class="card result">
+        <div class="top">
+          <div>
+            <div class="label">Prediction</div>
+            <div id="digit" class="digit">–</div>
+            <div id="conf" class="conf">Draw a digit</div>
+          </div>
+          <div class="preview">
+            <div class="label">Model input (28×28)</div>
+            <canvas id="preview" width="28" height="28"></canvas>
+          </div>
+        </div>
+        <div class="label bars-title">Votes (each digit plays 9 matches)</div>
+        <div id="bars" class="bars"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

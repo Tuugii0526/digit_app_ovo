@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f5f7;
+  color: #1d2330;
+}
+
+main { max-width: 820px; margin: 0 auto; padding: 20px 16px 40px; }
+
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+.sub { margin: 0 0 8px; color: #5b6475; }
+.status { margin: 0 0 16px; font-size: 0.9rem; color: #5b6475; }
+.status.error { color: #b42318; font-weight: 600; }
+
+.layout { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.draw { flex: 0 0 auto; }
+.result { flex: 1 1 300px; }
+
+#pad {
+  display: block;
+  width: 280px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  background: #000;
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none; /* stop the page scrolling while drawing with a finger */
+}
+
+.buttons { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+button {
+  font: inherit;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #2f5bea;
+  color: #fff;
+  cursor: pointer;
+}
+button.secondary { background: #e4e7ec; color: #1d2330; }
+button:disabled { opacity: 0.5; cursor: default; }
+.live { margin-left: auto; font-size: 0.9rem; color: #5b6475; user-select: none; }
+
+.top { display: flex; justify-content: space-between; gap: 16px; }
+.label { font-size: 0.8rem; color: #5b6475; text-transform: uppercase; letter-spacing: 0.04em; }
+.digit { font-size: 4.5rem; font-weight: 700; line-height: 1.1; }
+.conf { color: #5b6475; }
+
+#preview {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin-top: 4px;
+  background: #000;
+  image-rendering: pixelated; /* show the 28x28 pixels as sharp squares */
+  border-radius: 4px;
+}
+
+.bars-title { margin-top: 16px; }
+.bars { margin-top: 6px; display: grid; gap: 5px; }
+.bar { display: grid; grid-template-columns: 1.2em 1fr 3.8em; gap: 8px; align-items: center; font-size: 0.9rem; }
+.track { background: #eef0f3; border-radius: 4px; height: 14px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: #9aa6bd; transition: width 0.15s; }
+.bar.best .fill { background: #2f5bea; }
+.bar.best { font-weight: 600; }
+.pct { text-align: right; font-variant-numeric: tabular-nums; color: #5b6475; }
+
+@media (max-width: 600px) {
+  .draw { flex: 1 1 100%; }
+  #pad { width: 100%; }
+  .digit { font-size: 3.5rem; }
+}
